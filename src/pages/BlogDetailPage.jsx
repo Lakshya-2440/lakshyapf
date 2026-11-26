@@ -45,7 +45,7 @@ export default function BlogDetailPage() {
                 <span key={tag} className="chip">{tag}</span>
               ))}
             </div>
-            {post.coverImage && (
+            {post.coverImage && !post.video && (
               <div className="blog-cover-container" style={{ marginTop: '2.5rem' }}>
                 <img
                   src={post.coverImage}
@@ -73,53 +73,78 @@ export default function BlogDetailPage() {
             transition={{ duration: 0.6, delay: 0.1, ease: [0.2, 0.8, 0.2, 1] }}
             style={{ maxWidth: '1100px', margin: '0 auto' }}
           >
-            <div className="blog-article-body">
-              {post.sections.map((section) => (
-                <div key={section.heading} className="blog-section">
-                  <h3>{section.heading}</h3>
-                  {section.image && (
-                    <figure className="blog-section-figure" style={{ margin: '1.75rem 0 2rem' }}>
-                      <img
-                        src={section.image}
-                        alt={section.caption || section.heading}
-                        style={{
-                          width: '100%',
-                          borderRadius: '1rem',
-                          border: '1px solid rgba(18, 19, 25, 0.1)',
-                          boxShadow: '0 12px 30px rgba(0, 0, 0, 0.05)',
-                          display: 'block'
-                        }}
-                      />
-                      {section.caption && (
-                        <figcaption style={{
-                          marginTop: '0.75rem',
-                          fontSize: '0.88rem',
-                          color: 'var(--ink-light)',
-                          textAlign: 'center',
-                          fontStyle: 'italic'
-                        }}>
-                          {section.caption}
-                        </figcaption>
-                      )}
-                    </figure>
-                  )}
-                  {section.body.split('\n\n').map((para, i) => (
-                    <p key={i}>{renderMarkdown(para)}</p>
-                  ))}
-                </div>
-              ))}
+            {post.video && (
+              <div className="blog-video-container">
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  width={post.video.width}
+                  height={post.video.height}
+                  poster={post.video.poster}
+                  style={{
+                    width: '100%',
+                    height: 'auto',
+                    borderRadius: '1.25rem',
+                    border: '1px solid rgba(18, 19, 25, 0.1)',
+                    backgroundColor: '#000',
+                    display: 'block'
+                  }}
+                >
+                  <source src={post.video.src} type="video/mp4" />
+                </video>
+              </div>
+            )}
 
-              {post.references && post.references.length > 0 && (
-                <div className="blog-section blog-references">
-                  <h3>References</h3>
-                  <ol>
-                    {post.references.map((ref, i) => (
-                      <li key={i}>{renderMarkdown(ref)}</li>
+            {(post.sections?.length > 0 || post.references?.length > 0) && (
+              <div className="blog-article-body">
+                {post.sections.map((section) => (
+                  <div key={section.heading} className="blog-section">
+                    <h3>{section.heading}</h3>
+                    {section.image && (
+                      <figure className="blog-section-figure" style={{ margin: '1.75rem 0 2rem' }}>
+                        <img
+                          src={section.image}
+                          alt={section.caption || section.heading}
+                          style={{
+                            width: '100%',
+                            borderRadius: '1rem',
+                            border: '1px solid rgba(18, 19, 25, 0.1)',
+                            boxShadow: '0 12px 30px rgba(0, 0, 0, 0.05)',
+                            display: 'block'
+                          }}
+                        />
+                        {section.caption && (
+                          <figcaption style={{
+                            marginTop: '0.75rem',
+                            fontSize: '0.88rem',
+                            color: 'var(--ink-light)',
+                            textAlign: 'center',
+                            fontStyle: 'italic'
+                          }}>
+                            {section.caption}
+                          </figcaption>
+                        )}
+                      </figure>
+                    )}
+                    {section.body.split('\n\n').map((para, i) => (
+                      <p key={i}>{renderMarkdown(para)}</p>
                     ))}
-                  </ol>
-                </div>
-              )}
-            </div>
+                  </div>
+                ))}
+
+                {post.references && post.references.length > 0 && (
+                  <div className="blog-section blog-references">
+                    <h3>References</h3>
+                    <ol>
+                      {post.references.map((ref, i) => (
+                        <li key={i}>{renderMarkdown(ref)}</li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+              </div>
+            )}
           </motion.article>
         </div>
       </section>
