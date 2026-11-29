@@ -1,23 +1,5 @@
 export const blogPosts = [
   {
-    "slug": "asd-final",
-    "title": "ASD Final",
-    "summary": "Video.",
-    "date": "November 2026",
-    "readTime": "10 min watch",
-    "coverImage": "/asd-final-poster.jpg",
-    "video": {
-      "src": "/asd_final.mp4",
-      "width": 1080,
-      "height": 720,
-      "poster": "/asd-final-poster.jpg"
-    },
-    "tags": [
-      "Video"
-    ],
-    "sections": []
-  },
-  {
     "slug": "autonomous-content-studio-voice-memory",
     "title": "Zero Fluff, Zero Drift: Engineering an Autonomous Content Studio with Continuous Voice Memory",
     "summary": "Most AI repurposing tools produce robotic slop that dilutes founder authority. Here is how I engineered TheContentCompany: an autonomous studio combining chunked Whisper ASR, 8-signal pgvector retention scoring, continuous neural diff voice memory, and conversational Wispr Flow voice dictation.",
